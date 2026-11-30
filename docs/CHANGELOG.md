@@ -45,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Documentation
 
 - REQ compliance sweep 2026-11-16: Spec Kit baseline maps the 1.8.0 output port and HTTP edge (`DocumentWriterInterface`, `DocxResponseFactory`, `DocxDownloadHeaders`; FR-EXPORT-002/003); inventory 53/53 (REQ-SPECKIT-001/003).
+- Demo: Symfony 8.2.
 
 ## [1.8.0] - 2026-11-12
 
