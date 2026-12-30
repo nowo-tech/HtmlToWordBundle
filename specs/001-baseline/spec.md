@@ -5,7 +5,8 @@
 
 **Package**: `nowo-tech/html-to-word-bundle`  
 **Configuration root**: `nowo_html_to_word`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ---
 
@@ -77,6 +78,20 @@ Converts **rich HTML** (WYSIWYG output) into downloadable **DOCX** via **PHPWord
 - **FR-EXPORT-002**: `DocumentWriterInterface` — framework-free output port (bytes, stream, local path, Flysystem); no Symfony / HTTP types, so CLI, Messenger and DDD adapters depend on it (REQ-ARCH-001).
 - **FR-EXPORT-003**: `DocxResponseFactory` + `DocxDownloadHeaders` — HTTP edge that turns a document into a download / inline response through the writer port.
 - **FR-EXC-001**: Typed exceptions for parse, export, engine, profile, image, and unsupported elements.
+
+---
+
+## Key entities
+
+- **Profile**: the named settings of a conversion (page, fonts, margins, header and footer, image policy), resolved into `ResolvedConfig`.
+- **`WordDocument`**: the in-memory document that the transformers fill and `DocxExporter` writes.
+- **Element transformer**: a tagged service that maps one kind of HTML block to the document.
+
+## Assumptions
+
+- PHP has the `dom`, `json` and `libxml` extensions, and PHPWord is installed by Composer.
+- Flysystem is installed by the host application when `DocxExporter::toFlysystem()` is used.
+- Remote images are fetched only from the hosts that the configuration allows.
 
 ---
 
